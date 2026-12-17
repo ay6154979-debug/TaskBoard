@@ -1,0 +1,58 @@
+/* Mobile-first split auth shell */
+.auth-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--color-bg);
+}
+
+.auth-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 16px;
+  background: var(--color-bg);
+  min-width: 0;
+}
+
+.auth-pane__mobile-brand {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.auth-pane__center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  min-width: 0;
+}
+
+.auth-pane__footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--color-ink-subtle);
+}
+
+@media (min-width: 768px) {
+  .auth-pane {
+    padding: 32px 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .auth-shell {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+
+  .auth-pane {
+    padding: 32px 40px;
+  }
+
+  .auth-pane__mobile-brand {
+    display: none;
+  }
+}

@@ -1,0 +1,323 @@
+/* Mobile-first Kanban Column: snap-scroll card width on mobile, full width in single-focus, fixed track on tablet/desktop */
+.kanban-col {
+  flex: 0 0 min(86vw, 328px);
+  scroll-snap-align: center;
+  max-height: calc(100dvh - 230px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-column-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.kanban-col--single {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+}
+
+.kanban-col--drag-over {
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px var(--color-brand-ring);
+}
+
+.kanban-col__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 8px;
+  min-width: 0;
+}
+
+.kanban-col__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kanban-col__title-row h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+}
+
+.kanban-col__count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-ink-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 1px 8px;
+  flex-shrink: 0;
+}
+
+.kanban-col__rename-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.kanban-col__rename-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-sm);
+}
+
+.kanban-col__rename-form input:focus {
+  outline: none;
+}
+
+.col-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.col-icon-btn:hover {
+  background: #e2e8f0;
+  color: var(--color-ink);
+}
+
+.kanban-col__menu-wrap {
+  position: relative;
+}
+
+.kanban-col__dropdown {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  z-index: 25;
+  min-width: 175px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kanban-col__dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.kanban-col__dropdown button:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+
+.kanban-col__dropdown button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kanban-col__dropdown button.dropdown-danger {
+  color: var(--color-danger);
+}
+
+.kanban-col__dropdown button.dropdown-danger:hover:not(:disabled) {
+  background: var(--color-danger-bg);
+}
+
+.kanban-col__list {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 70px;
+}
+
+.kanban-card-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.drop-indicator {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.18);
+}
+
+.kanban-col__empty {
+  padding: 22px 12px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-ink-subtle);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.kanban-col__footer {
+  padding: 6px 10px 10px;
+}
+
+.quick-add-trigger {
+  width: 100%;
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.quick-add-trigger:hover {
+  background: #e2e8f0;
+  color: var(--color-ink);
+}
+
+.quick-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-add-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  font-size: 1rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-md);
+  resize: none;
+  box-shadow: var(--shadow-xs);
+}
+
+.quick-add-form textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-brand-ring);
+}
+
+.quick-add-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-add-submit {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-brand);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick-add-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.quick-add-cancel {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick-add-cancel:hover {
+  background: #e2e8f0;
+  color: var(--color-ink);
+}
+
+/* Tablet (>= 768px) */
+@media (min-width: 768px) {
+  .kanban-col {
+    flex: 0 0 296px;
+    scroll-snap-align: none;
+    max-height: calc(100dvh - 210px);
+  }
+
+  .kanban-col__rename-form input,
+  .quick-add-form textarea {
+    font-size: 0.88rem;
+  }
+}
+
+/* Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+  .kanban-col {
+    flex: 0 0 320px;
+  }
+
+  .col-icon-btn {
+    min-width: 30px;
+    min-height: 30px;
+  }
+
+  .quick-add-trigger {
+    min-height: 36px;
+  }
+}

@@ -1,0 +1,21 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell__content {
+  flex: 1;
+  min-width: 0;
+  padding-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+  transition: padding-left var(--transition-base);
+}
+
+@media (min-width: 768px) {
+  .app-shell__content {
+    padding-left: var(--active-sidebar-width, var(--sidebar-width));
+  }
+}

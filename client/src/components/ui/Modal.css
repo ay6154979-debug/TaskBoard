@@ -1,0 +1,139 @@
+/* Mobile-first Modal: bottom-sheet on mobile (< 768px), centered dialog on tablet & desktop */
+.tb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  animation: fadeIn 150ms ease-out;
+}
+
+.tb-modal {
+  width: 100%;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px 18px 0 0;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: sheetSlideUp 200ms ease-out;
+}
+
+.tb-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background: var(--color-surface);
+}
+
+.tb-modal__header > div {
+  min-width: 0;
+}
+
+.tb-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.tb-modal__subtitle {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--color-ink-muted);
+}
+
+.tb-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: -6px -6px -6px 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tb-modal__close:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+
+.tb-modal__body {
+  padding: 16px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .tb-modal-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .tb-modal {
+    max-height: calc(100dvh - 40px);
+    border-radius: var(--radius-lg);
+    animation: fadeSlideUp 180ms ease-out;
+  }
+
+  .tb-modal--sm {
+    max-width: 420px;
+  }
+
+  .tb-modal--md {
+    max-width: 500px;
+  }
+
+  .tb-modal--lg {
+    max-width: min(820px, calc(100vw - 40px));
+  }
+
+  .tb-modal__header {
+    padding: 20px 24px 16px;
+  }
+
+  .tb-modal__title {
+    font-size: 1.15rem;
+  }
+
+  .tb-modal__close {
+    min-width: 36px;
+    min-height: 36px;
+    margin: -2px -4px 0 0;
+  }
+
+  .tb-modal__body {
+    padding: 20px 24px 24px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

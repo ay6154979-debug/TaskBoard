@@ -1,0 +1,20 @@
+.password-rules {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 7px;
+  font-size: 0.76rem;
+  color: var(--color-ink-subtle);
+}
+
+.password-rules span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition-fast);
+}
+
+.password-rules span.rule-met {
+  color: var(--color-success);
+  font-weight: 500;
+}

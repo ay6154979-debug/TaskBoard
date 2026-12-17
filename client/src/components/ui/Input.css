@@ -1,0 +1,106 @@
+.tb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tb-field__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+}
+
+.tb-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 16px font on mobile prevents iOS Safari auto-zoom while ensuring 44px touch height */
+.tb-field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 1rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+@media (min-width: 768px) {
+  .tb-field__input {
+    font-size: 0.9375rem;
+  }
+}
+
+.tb-field__input::placeholder {
+  color: var(--color-ink-subtle);
+}
+
+.tb-field__input:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+}
+
+.tb-field__input:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-ring);
+}
+
+.tb-field__input--with-left {
+  padding-left: 40px;
+}
+
+.tb-field__input--with-right {
+  padding-right: 48px;
+}
+
+.tb-field__left-icon {
+  position: absolute;
+  left: 13px;
+  display: inline-flex;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+.tb-field__control:focus-within .tb-field__left-icon {
+  color: var(--color-brand);
+}
+
+.tb-field__right {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tb-field--error .tb-field__input {
+  border-color: var(--color-danger);
+}
+
+.tb-field--error .tb-field__input:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.tb-field__error {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.tb-field__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
